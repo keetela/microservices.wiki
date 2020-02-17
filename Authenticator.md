@@ -1,6 +1,6 @@
 # API Documentation for the Authenticator app
 
-## Roles and Permissions
+## Authorization
 This authenticator app is role and permission-based. We must define an initial and default set of roles and permissions that our app must start with and also provide a way of assigning them to users.
 
 > Set of roles
