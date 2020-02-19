@@ -2,9 +2,9 @@
 
 ## Create shop
 
-Description: This endpoint allows a user to create a shop
+Description: This endpoint allows a user to create a shop  
 Path: `/shops`  
-Method: POST  
+Method: POST   
 Status: 201
 
 > Request body
@@ -44,10 +44,10 @@ Status: 201
 
 ## Edit shop
 
-Description: This endpoint allows a user to update the information of a shop
-Path: `/shops/:id` 
-Method: PUT // Or PATCH
-Status: 200
+Description: This endpoint allows a user to update the information of a shop  
+Path: `/shops/:id`   
+Method: PUT // Or PATCH   
+Status: 200  
 
 > Request body
 ```
@@ -85,10 +85,10 @@ Status: 200
 
 ## Delete shop
 
-Description: This endpoint allows a user to delete a shop
-Path: `/shops/:id`  
-Method: DELETE  
-Status: 200
+Description: This endpoint allows a user to delete a shop  
+Path: `/shops/:id`   
+Method: DELETE   
+Status: 200  
 
 > Response
 ```
@@ -100,15 +100,15 @@ Status: 200
 }
 ```
 
-> Node: Don't delete shop, just change status of the shop, from active to inactive
+> Node: Don't delete shop, just change the status of the shop, from active to inactive
 
 
 ## Get one shop
 
-Description: This endpoint allows a user to get one shop
-Path: `/shops/:id`  
+Description: This endpoint allows a user to get one shop  
+Path: `/shops/:id`    
 Method: GET  
-Status: 200
+Status: 200  
 
 > Response
 ```
@@ -145,12 +145,12 @@ Status: 200
 ```
 
 
-## Get list of shops
+## Get a list of shops
 
-Description: This endpoint allows users to get list of shops
-Path: `/shops`  
-Method: GET  
-Status: 200
+Description: This endpoint allows users to get a list of shops  
+Path: `/shops`   
+Method: GET   
+Status: 200  
 
 > Response
 ```
