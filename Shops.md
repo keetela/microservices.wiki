@@ -472,6 +472,7 @@ Status: 200
 ```
 
 ## :dart: Tags
+> Tags will be used as an other way of extend product categories
 
 ### :heavy_plus_sign: Create a tag
 
@@ -623,3 +624,18 @@ Status: 200
   "status": 200
 }
 ```
+
+## :necktie: Products
+> Manage products
+
+## :necktie: Category Options
+> Possible options in a category
+
+## :necktie: Product Options
+> Options assigned to a products
+
+## :necktie: Product Options
+> Options assigned to a products
+
+## :necktie: Feedback/Comments
+> Customer feedback and comments on products
