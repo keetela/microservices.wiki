@@ -476,8 +476,18 @@ Status: 200
     "discounted_percent": 00.0,
     "star": NULL,
     "quantity": 90, // available quality in stock, NULL is not provided
-    "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
+    "status": "draft", // [draft, published, deleted], default value is "draft"
     "userId": 1,
+    "user": {
+      "id": 1,
+      "names": "John Doe",
+      "username": "john-1836",
+      "email": "john@doe.com",
+      "phone_number": "078------",
+      "profile": "image",
+      "username": "username",
+      "bio": "bio"
+    },
     "categoryId": 1,
     "category": {
       "id": 2,
@@ -568,7 +578,7 @@ Status: 200
 
 ###  Get list of products
 
-Description: This endpoint allows a user to get a specific product  
+Description: This endpoint allows a user to fetch a list of products
 Path: `/products`  
 Method: GET  
 Status: 200
@@ -588,8 +598,83 @@ Status: 200
       "discounted_percent": 00.0,
       "star": 3.2, // this value is updated when a user creates a review
       "quantity": 90, // available quality in stock, NULL is not provided
-      "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
+      "status": "published", // if not authenticated or : retrieve only published ones, if authenticated and he is admin: list all(drafts, published, and deleted), if authenticated and he is admin: list all(drafts, published, and deleted), 
       "userId": 1,
+      "user": {
+        "id": 1,
+        "names": "John Doe",
+        "username": "john-1836",
+        "email": "john@doe.com",
+        "phone_number": "078------",
+        "profile": "image",
+        "username": "username",
+        "bio": "bio"
+      },
+      "categoryId": 1,
+      "category": {
+        "id": 2,
+        "name": "Mobile Phones",
+        "parentCategoryId": 1,
+        "parentCategory": {
+          "id": 2,
+          "name": "Electronics",
+          "description": "description of the category",
+        }
+      },
+      "variations": [
+        {
+          "id": 1,
+          "name": "color",
+          "value": ["black", "gray", "yellow"],
+          "userId": 1,
+        }
+      ],
+      "brandId": 1,
+      "brand": {
+        "id": 1,
+        "name": "Samsung",
+        "logo": "logo.png",
+      },
+    }
+  ]
+  "status": 200
+}
+```
+
+###  Get list of products: Only when you are authenticated
+
+Description: This endpoint allows authenticated user to fetch a list of products
+Path: `/products/:username/all`  
+Method: GET  
+Status: 200
+
+
+> Response
+```
+{
+  "message": "You have retrieved products successfully",
+  "products": [
+    {
+      "id": "samsung-galaxy-s2-uuid",
+      "name": "Samsung Galaxy S2",
+      "description": "description of the product",
+      "avatar": "avatar.png",
+      "allow_discount": true,
+      "discounted_percent": 00.0,
+      "star": 3.2, // this value is updated when a user creates a review
+      "quantity": 90, // available quality in stock, NULL is not provided
+      "status": "published", // if authenticated and admin: list all(drafts, published, and deleted) products, if authenticated and a seller: list all my(drafts, published) products ==> deleted ones are removed, 
+      "userId": 1,
+      "user": {
+        "id": 1,
+        "names": "John Doe",
+        "username": "john-1836",
+        "email": "john@doe.com",
+        "phone_number": "078------",
+        "profile": "image",
+        "username": "username",
+        "bio": "bio"
+      },
       "categoryId": 1,
       "category": {
         "id": 2,
@@ -875,7 +960,7 @@ Status: 200
     "email": "john@doe.com",
     "phone_number": "078------",
     "profile": "image",
-    "username": "username",
+    "username": "john-1836",
     "bio": "bio"
   },
   "products": [
@@ -1392,6 +1477,7 @@ Status: 200
 #### By Brand
 #### By tag
 #### By variation
+#### By shop
 
 ### Search sorting options
 #### Default sorting: New in
