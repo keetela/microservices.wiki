@@ -1,4 +1,5 @@
-# API Documentation for shop microservice :tada: :confetti_ball: :balloon: :tada: :confetti_ball: :balloon:
+# API Documentation for shop microservice
+:school_satchel: :gift: :computer: :electric_plug: :watch: :camera: :necktie: :high_heel: :kimono: :bikini: :handbag: :nail_care: :iphone: :tv: :speaker: :radio: :shoe: :dress: :jeans: :womans_hat:
 
 ## :bank: Shops
 
@@ -14,6 +15,7 @@ Status: 201
 {
   "name": "Samsung Supermarket",
   "description": "description of the shop",
+  "slug": "samsung-supermarket", // Unique identifier
   "tin" 123123,
   "photos": ["arrayOfPhotos"],
   "location": "province, district, sector",
@@ -28,7 +30,8 @@ Status: 201
   "message": "You have created a shop successfully",
   "shop": {
     "id": 1,
-    "name": "John Doe",
+    "name": "Samsung Supermarket",
+    "slug": "samsung-supermarket",
     "description": "description of the shop",
     "tin" 123123,
     "photos": ["arrayOfPhotos"],
@@ -41,22 +44,17 @@ Status: 201
 }
 ```
 
-### Edit shop
+### :pencil: Edit shop
 
 Description: This endpoint allows a user to update the information of a shop  
-Path: `/shops/:id`  
-Method: PUT // Or PATCH  
+Path: `/shops/:slug`  
+Method: PATCH `// only updates the fields that were supplied`  
 Status: 200  
 
 > Request body
 ```
 {
-  "name": "Samsung Supermarket",
-  "description": "description of the shop",
-  "tin" 123123,
-  "photos": ["arrayOfPhotos"],
-  "location": "province, district, sector",
-  "map": "google-map code pin"
+  "name": "Samsung Supermarket Ltd",
 }
 ```
 
@@ -66,7 +64,8 @@ Status: 200
   "message": "You have updated this shop successfully",  
   "shop": {
     "id": 1,
-    "name": "John Doe",
+    "name": "Samsung Supermarket Ltd",
+    "slug": "samsung-supermarket",
     "description": "description of the shop",
     "tin" 123123,
     "photos": ["arrayOfPhotos"],
@@ -79,10 +78,10 @@ Status: 200
 }
 ```
 
-### Delete shop
+### :x: Delete shop
 
 Description: This endpoint allows a user to delete a shop  
-Path: `/shops/:id`   
+Path: `/shops/:slug`   
 Method: DELETE   
 Status: 200  
 
@@ -97,10 +96,10 @@ Status: 200
 > Node: Don't delete shop, just change status of the shop, from active to inactive
 
 
-### Get one shop
+### :books: Get one shop
 
 Description: This endpoint allows a user to get one shop  
-Path: `/shops/:id`    
+Path: `/shops/:slug`    
 Method: GET    
 Status: 200  
 
@@ -110,7 +109,8 @@ Status: 200
   "message": "The shop has been retrieved successfully",
   "shop": {
     "id": 1,
-    "name": "John Doe",
+    "name": "Samsung Supermarket Ltd",
+    "slug": "samsung-supermarket",
     "tin" 123123,
     "photos": ["arrayOfPhotos"],
     "location": "province, district, sector",
@@ -137,7 +137,7 @@ Status: 200
 ```
 
 
-### Get list of shops
+### :books: Get list of shops
 
 Description: This endpoint allows users to get list of shops  
 Path: `/shops`    
@@ -151,7 +151,8 @@ Status: 200
   "shops": [
     {
       "id": 1,
-      "name": "John Doe",
+      "name": "Samsung Supermarket Ltd",
+      "slug": "samsung-supermarket",
       "tin" 123123,
       "photos": ["arrayOfPhotos"],
       "location": "province, district, sector",
@@ -187,6 +188,7 @@ Status: 201
 {
   "name": "Electronics",
   "description": "description of the category",
+  "slug": "electronics", // Human-friendly unique identifier, it must be in lowercase, and separated by hyphen(-) sign if it composed by more than one words
   "avatar": "avatar",
   "userId": 1,
 }
@@ -199,6 +201,7 @@ Status: 201
   "category": {
     "id": 1,
     "name": "Electronics",
+    "slug": "electronics", // Human-friendly unique identifier, it must be in lowercase, and separated by hyphen(-) sign if it composed by more than one words
     "description": "description of the category",
     "avatar": "avatar.png",
     "userId": 1,
@@ -210,7 +213,7 @@ Status: 201
 ### :heavy_plus_sign: Create a sub category
 
 Description: This endpoint allows a admin to create a sub category 
-Path: `/categories/:id`  
+Path: `/categories/:slug`  
 Method: POST  
 Status: 201
 
@@ -219,6 +222,7 @@ Status: 201
 {
   "name": "Phones",
   "description": "description of a sub category",
+  "slug": "electronics", // Human-friendly unique identifier, it must be in lowercase, and separated by hyphen(-) sign if it composed by more than one words
   "avatar": "avatar",
   "userId": 1,
 }
@@ -233,6 +237,7 @@ Status: 201
     "parentCategoryId": 1,
     "name": "Electronics",
     "description": "description of the category",
+    "slug": "electronics",
     "avatar": "avatar.png",
     "userId": 1,
   },
@@ -240,11 +245,11 @@ Status: 201
 }
 ```
 
-### Edit a category
+### :pencil: Edit a category
 
 Description: This endpoint allows a admin to edit a category  
 Path: `/categories/:id`  
-Method: PUT or PATCH  
+Method: PATCH `// only updates the fields that were supplied`  
 Status: 200
 
 > Request body
@@ -272,7 +277,7 @@ Status: 200
 }
 ```
 
-### Delete a category
+### :x: Delete a category
 
 Description: This endpoint allows a admin to delete a category  
 Path: `/categories/:id`  
@@ -290,47 +295,21 @@ Status: 200
 Note: Don't allow to delete a category when it has products
 
 
-### Get one category
+### :books: Get details of a specific category
 
-Description: This endpoint allows a user to category 
-Path: `/categories/:id`    
+Description: This endpoint allows a user to get details of a specific category 
+Path: `/categories/:slug`    
 Method: GET    
 Status: 200  
 
 > Response
 ```
 {
-  "message": "A category has been fetched successfully",
+  "message": "Details of a category has been retrieved successfully",
   "category": {
     "id": 1,
     "name": "Electronics",
-    "description": "Description of the category",
-    "avatar": "avatar",
-    "userId": 1,
-  },
-  "products": [
-    {
-      // list of first 30 products,
-    }
-  ]
-  "status": 200
-}
-```
-
-### Get one category
-
-Description: This endpoint allows a user to category 
-Path: `/categories/:id`    
-Method: GET    
-Status: 200  
-
-> Response
-```
-{
-  "message": "A category has been fetched successfully",
-  "category": {
-    "id": 1,
-    "name": "Electronics",
+    "slug": "electronics",
     "description": "Description of the category",
     "avatar": "avatar",
     "userId": 1,
@@ -339,6 +318,7 @@ Status: 200
     {
       "id": 1,
       "name": "Electronics",
+      "slug": "electronics",
       "description": "Description of the category",
       "avatar": "avatar",
       "userId": 1,
@@ -346,6 +326,7 @@ Status: 200
     {
       "id": 1,
       "name": "Fashion",
+      "slug": "fashion",
       "description": "Description of the category",
       "avatar": "avatar",
       "userId": 1,
@@ -355,7 +336,429 @@ Status: 200
 }
 ```
 
+## :chart: Products
+> Manage products
+
+### :heavy_plus_sign: Create a product
+
+Description: This endpoint allows a user to create a product  
+Path: `/products`  
+Method: POST  
+Status: 201
+
+> Request body
+```
+{
+  "name": "Samsung Galaxy S2",
+  "description": "description of the product", // don't limit number of characters
+  "price" 400,
+  "userId": 10f68143-9c36-4755-9bc2-52fffc651a08,
+  "categoryId": 2
+}
+```
+
+> Response
+```
+{
+  "message": "You have created a product successfully",
+  "product": {
+    "id": "samsung-galaxy-s2-uuid", // Build slug-based unique identifier from the product name plus a 6 chars uuid
+    "name": "Samsung Galaxy S2",
+    "description": "description of the product",
+    "tin" 123123,
+    "avatar": "avatar.png",
+    "photos": ["arrayOfPhotos"],
+    "location": "province, district, sector",
+    "map": "google-map code pin",
+    "allow_discount": true,
+    "discounted_percent": 00.0,
+    "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
+    "userId": 1,
+    "categoryId": 1,
+    "category": {
+      "id": 2,
+      "name": "Mobile Phones",
+      "description": "description of the category",
+      "avatar": "avatar.png",
+      "userId": 2,
+      "parentCategoryId": 1,
+      "parentCategory": {
+        "id": 2,
+        "name": "Electronics",
+        "description": "description of the category",
+        "avatar": "avatar.png",
+        "userId": 1,
+        "parentCategoryId": null,
+      }
+    }
+  },
+  "status": 201
+}
+```
+
+### :pencil: Edit a product
+
+Description: This endpoint allows a user to edit a product  
+Path: `/products/:id`  
+Method: PATCH `// only updates the fields that were supplied`  
+Status: 201
+
+> Request body
+```
+{
+  "name": "Samsung Galaxy S2",
+  "description": "description of the product", // don't limit number of characters
+  "price" 400,
+  "userId": 1,
+  "categoryId": 2
+}
+```
+
+> Response
+```
+{
+  "message": "You have created a product successfully",
+  "product": {
+    "id": "samsung-galaxy-s2-uuid",
+    "name": "Samsung Galaxy S2: Edited",
+    "description": "description of the product",
+    "tin" 123123,
+    "avatar": "avatar.png",
+    "photos": ["arrayOfPhotos"],
+    "location": "province, district, sector",
+    "map": "google-map code pin",
+    "allow_discount": true,
+    "star": NULL,
+    "discounted_percent": 00.0,
+    "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
+    "userId": 1,
+    "categoryId": 1,
+    "category": {
+      "id": 2,
+      "name": "Mobile Phones",
+      "description": "description of the category",
+      "avatar": "avatar.png",
+      "userId": 2,
+      "parentCategoryId": 1,
+      "parentCategory": {
+        "id": 2,
+        "name": "Electronics",
+        "description": "description of the category",
+        "avatar": "avatar.png",
+        "userId": 1,
+        "parentCategoryId": null,
+      }
+    }
+  },
+  "status": 201
+}
+```
+
+###  Get one product
+
+Description: This endpoint allows a user to get a specific product  
+Path: `/products/:id`  
+Method: GET  
+Status: 200
+
+
+> Response
+```
+{
+  "message": "You have retrieved a product successfully",
+  "product": {
+    "id": "samsung-galaxy-s2-uuid",
+    "name": "Samsung Galaxy S2",
+    "description": "description of the product",
+    "tin" 123123,
+    "avatar": "avatar.png",
+    "photos": ["arrayOfPhotos"],
+    "location": "province, district, sector",
+    "map": "google-map code pin",
+    "allow_discount": true,
+    "discounted_percent": 00.0,
+    "star": NULL,
+    "quantity": 90, // available quality in stock, NULL is not provided
+    "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
+    "userId": 1,
+    "categoryId": 1,
+    "category": {
+      "id": 2,
+      "name": "Mobile Phones",
+      "description": "description of the category",
+      "avatar": "avatar.png",
+      "userId": 2,
+      "parentCategoryId": 1,
+      "parentCategory": {
+        "id": 2,
+        "name": "Electronics",
+        "description": "description of the category",
+        "avatar": "avatar.png",
+        "userId": 1,
+        "parentCategoryId": null,
+      }
+    },
+    "brandId": 1,
+    "brand": {
+      "id": 1,
+      "name": "Samsung",
+      "description": "description of the brand",
+      "logo": "logo.png",
+    },
+    "tags": [
+      {
+        "id": 1,
+        "name": "Something",
+        "description": "description of the tag",
+        "avatar": "avatar.png",
+        "userId": 1,
+      },
+      {
+        "id": 1,
+        "name": "Something1",
+        "description": "description of the tag",
+        "avatar": "avatar.png",
+        "userId": 1,
+      },
+    ]
+    "variations": [
+      {
+        "id": 1,
+        "name": "color",
+        "value": ["black", "gray", "yellow"],
+        "userId": 1,
+      },
+    ]
+    "specs": [
+      {
+        "id": 1,
+        "name": "OS",
+        "value": "Android",
+        "userId": 1,
+      },
+      {
+        "id": 1,
+        "name": "Model",
+        "value": "XGODY P30",
+        "userId": 1,
+      },
+      {
+        "id": 1,
+        "name": "Battery",
+        "value": "2800mAh",
+        "userId": 1,
+      }
+    ],
+    "additionalSpecs": [
+      {
+        "id": 1,
+        "name": "OS",
+        "value": "Android",
+      },
+      {
+        "id": 1,
+        "name": "Model",
+        "value": "XGODY P30",
+      }
+    ],
+  },
+  "status": 200
+}
+```
+
+> Note: Difference between variations and specs: Variations are set of possible options a user can choose when they are buying an item: e.g.: a user choose to buy a black iPhone an 64GB memory in a given iPhone model but they don't have option to choose different size of the screen. So specs are additional specification of an item a user need to know 
+
+
+###  Get list of products
+
+Description: This endpoint allows a user to get a specific product  
+Path: `/products`  
+Method: GET  
+Status: 200
+
+
+> Response
+```
+{
+  "message": "You have retrieved products successfully",
+  "products": [
+    {
+      "id": "samsung-galaxy-s2-uuid",
+      "name": "Samsung Galaxy S2",
+      "description": "description of the product",
+      "tin" 123123,
+      "avatar": "avatar.png",
+      "allow_discount": true,
+      "discounted_percent": 00.0,
+      "star": 3.2, // this value is updated when a user creates a review
+      "quantity": 90, // available quality in stock, NULL is not provided
+      "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
+      "userId": 1,
+      "categoryId": 1,
+      "category": {
+        "id": 2,
+        "name": "Mobile Phones",
+        "parentCategoryId": 1,
+        "parentCategory": {
+          "id": 2,
+          "name": "Electronics",
+          "description": "description of the category",
+        }
+      },
+      "variations": [
+        {
+          "id": 1,
+          "name": "color",
+          "value": ["black", "gray", "yellow"],
+          "userId": 1,
+        }
+      ],
+      "brandId": 1,
+      "brand": {
+        "id": 1,
+        "name": "Samsung",
+        "logo": "logo.png",
+      },
+    }
+  ]
+  "status": 200
+}
+```
+
+### :x: Delete a product
+
+Description: This endpoint allows a user to delete a product  
+Path: `/products/:id`   
+Method: DELETE   
+Status: 200  
+
+> Response
+```
+{
+  "message": "You have deleted the product successfully",
+  "status": 200
+}
+```
+
+> Note: We never delete a record in database, we change its status. Here, make it inactive, and make sure it is not listed on public and in customers account. Unless you are the admin
+
+## :dizzy: Product variations
+> Variations assigned to a product
+
+### :heavy_plus_sign: Create a sub category variation
+
+Description: This endpoint allows admin to create a sub category variation 
+Path: `/variations`  
+Method: POST  
+Status: 201
+
+> Request body
+```
+{
+  "name": "Size",
+  "value": ["S", "M", "L"],
+  "description": "description of variation",
+  "userId": 1,
+}
+```
+
+> Response
+```
+{
+  "message": "You have created a sub category variation successfully",
+  "brand": {
+    "id": 1,
+    "name": "Size",
+    "value": ["S", "M", "L"],
+    "description": "description of variation",
+    "userId": 1,
+    "categoryId": 1,
+  },
+  "status": 201
+}
+```
+
+### :heavy_plus_sign: Add a value to a variation
+
+Description: This endpoint allows admin to add value to a set of variations  
+Path: `/variations/`  
+Method: PATCH `// only updates the fields that were supplied`    
+Status: 200
+
+> Request body
+```
+{
+  "value": ["S", "M", "L", "XL"], //adding extra large size to the set
+}
+```
+
+> Response
+```
+{
+  "message": "You have created a sub category variation successfully",
+  "brand": {
+    "id": 1,
+    "name": "Size",
+    "value": ["S", "M", "L", "XL"]
+    "description": "description of variation",
+    "userId": 1,
+    "categoryId": 1,
+  },
+  "status": 200
+}
+```
+
+### Get variations of a specific subcategory
+
+Description: This endpoint allows a user to get variations of a give subcategory  
+Path: `/variations/:categoryId`    
+Method: GET    
+Status: 200  
+
+> Response
+```
+{
+  "message": "The variations of this category have been retrieved successfully", 
+  "variations": [
+    "color": ["White", "Black", "Gray", "Green"],
+    "size": ["S", "M", "L", "XL"],
+  ],
+  "status": 200
+}
+```
+
+### :x: Remove value from a set of variations
+
+Description: This endpoint allows admin to delete a variation 
+Path: `/variations/:id`  
+Method: DELETE 
+Status: 200
+
+> Request body
+```
+{
+  "value": "S",
+}
+```
+
+> Response
+```
+{
+  "message": "You have successfully removed a value in a set of  sub category variations",
+  "brand": {
+    "id": 1,
+    "name": "Size",
+    "value": ["M", "L", "XL"]
+    "description": "description of variation",
+    "userId": 1,
+    "categoryId": 1,
+  },
+  "status": 200
+}
+```
+
 ## :pushpin: Brands
+> Managing product brands
 
 ### :heavy_plus_sign: Create a brand
 
@@ -367,9 +770,10 @@ Status: 201
 > Request body
 ```
 {
-  "name": "Huawei",
+  "name": "Samsung",
   "description": "description of the brand",
-  "avatar": "avatar",
+  "logo": "logo.png",
+  "categoryIds": ["subcategoryIds"], // In which categories, this brands applies: e.g: Samsung can produce: Phones, fridges, TVs, etc.
   "userId": 1,
 }
 ```
@@ -380,20 +784,36 @@ Status: 201
   "message": "You have created a brand successfully",
   "brand": {
     "id": 1,
-    "name": "Huawei",
+    "name": "Samsung",
     "description": "description of the brand",
-    "avatar": "avatar.png",
+    "logo": "logo.png",
     "userId": 1,
+    "categories": [
+      {
+        "id": 1,
+        "name": "Phones",
+        "description": "description of the category",
+        "avatar": "avatar.png",
+        "userId": 1,
+      },
+      {
+        "id": 1,
+        "name": "Fridges",
+        "description": "description of the category",
+        "avatar": "avatar.png",
+        "userId": 1,
+      }
+    ]
   },
   "status": 201
 }
 ```
 
-### Edit a brand
+### :pencil: Edit a brand
 
 Description: This endpoint allows a user to update the information of a brand  
 Path: `/brands/:id`  
-Method: PUT // Or PATCH  
+Method: PATCH `// only updates the fields that were supplied`  
 Status: 200  
 
 > Request body
@@ -401,7 +821,7 @@ Status: 200
 {
   "name": "Huawei Industries",
   "description": "description of the brand",
-  "avatar": "avatar.png"
+  "logo": "logo.png"
 }
 ```
 
@@ -413,14 +833,14 @@ Status: 200
     "id": 1,
     "name": "Huawei Industries",
     "description": "description of the brand: Updated",
-    "avatar": "avatar.png"
+    "logo": "logo.png"
     "userId": 1,
   },
   "status": 200
 }
 ```
 
-### Delete a brand
+### :x: Delete a brand
 
 Description: This endpoint allows a user to delete a brand  
 Path: `/brands/:id`   
@@ -445,12 +865,12 @@ Status: 200
 > Response
 ```
 {
-  "message": "The shop has been retrieved successfully",
+  "message": "The brand has been retrieved successfully",
   "brand": {
     "id": 1,
     "name": "Huawei Industries",
     "description": "description of the brand",
-    "avatar": "avatar.png"
+    "logo": "logo.png"
     "userId": 1,
   },
   "owner": {
@@ -472,7 +892,7 @@ Status: 200
 ```
 
 ## :dart: Tags
-> Tags will be used as an other way of extend product categories
+> Tags will be used as a way of extending product categories
 
 ### :heavy_plus_sign: Create a tag
 
@@ -506,11 +926,11 @@ Status: 201
 }
 ```
 
-### Edit a tag
+### :pencil: Edit a tag
 
 Description: This endpoint allows a user to update the information of a tag  
 Path: `/tags/:id`  
-Method: PUT // Or PATCH  
+Method: PATCH `// only updates the fields that were supplied`  
 Status: 200  
 
 > Request body
@@ -537,7 +957,7 @@ Status: 200
 }
 ```
 
-### Delete a tag
+### :x: Delete a tag
 
 Description: This endpoint allows a user to delete a tag  
 Path: `/tags/:id`   
@@ -588,7 +1008,6 @@ Status: 200
 }
 ```
 
-
 ### Assign a tag to a product
 
 Description: This endpoint allows a user to create a tag 
@@ -607,7 +1026,7 @@ Status: 201
 }
 ```
 
-### remove a tag from a product
+### Remove a tag from a product
 
 Description: This endpoint allows a user to create a tag 
 Path: `/tags/remove/:productId/:tagId`  
@@ -625,17 +1044,360 @@ Status: 200
 }
 ```
 
-## :necktie: Products
-> Manage products
+## :necktie: Category specifications and  manage specifications of a given product
+> As admin, manage possible specifications to a given sub category. This will help sellers to set values of those specs
 
-## :necktie: Category Options
-> Possible options in a category
+### :heavy_plus_sign: Create a spec
 
-## :necktie: Product Options
-> Options assigned to a products
+Description: This endpoint allows a user to create a spec of sub category  
+Path: `/specs`  
+Method: POST  
+Status: 201
 
-## :necktie: Product Options
-> Options assigned to a products
+> Request body
+```
+{
+  "name": "CPU",
+  "description": "Description of the spec",
+  "categoryId": 1,
+  "userId": 1,
+}
+```
 
-## :necktie: Feedback/Comments
-> Customer feedback and comments on products
+> Response
+```
+{
+  "message": "You have successfully created a spec to this category",
+  "spec": {
+    "id": 1,
+    "name": "CPU",
+    "description": "Description of the spec",
+    "categoryId": 1,
+    "userId": 1,
+  },
+  "status": 201
+}
+```
+
+### :pencil: Edit a spec
+
+Description: This endpoint allows a user to create a spec of sub category  
+Path: `/specs/:specId`  
+Method: PATCH  
+Status: 200
+
+> Request body
+```
+{
+  "name": "CPU: Updated",
+  "description": "Description of the spec: Updated",
+  "avatar": "avatar.png"
+}
+```
+
+> Response
+```
+{
+  "message": "You have successfully updated this specification",
+  "spec": {
+    "id": 1,
+    "name": "CPU: Updated",
+    "description": "Description of the spec: Updated",
+    "avatar": "avatar.png"
+    "categoryId": 1,
+    "userId": 1,
+  },
+  "status": 200
+}
+```
+
+### :x: Delete a spec
+
+Description: This endpoint allows a user to create a spec of sub category  
+Path: `/specs/:specId`  
+Method: DELETE  
+Status: 200
+
+> Response
+```
+{
+  "message": "You have successfully deleted a spec",
+  "status": 200
+}
+```
+
+### Get all specifications of a given sub category
+
+Description: This endpoint allows a user to fetch all possible specifications of a give sub category
+Path: `/specs/:categoryId`  
+Method: GET  
+Status: 200
+
+> Response
+```
+{
+  "message": "You have successfully retrieved category specifications",
+  "specs": [
+    {
+      "id": 1,
+      "name": "CPU",
+      "description": "Description of the spec",
+      "avatar": "avatar.png"
+      "categoryId": 1,
+      "userId": 1,
+    },
+    {
+      "id": 1,
+      "name": "Rear Camera",
+      "description": "Description of the spec",
+      "avatar": "avatar.png"
+      "categoryId": 1,
+      "userId": 1,
+    },
+  ],
+  "status": 200
+}
+```
+
+### Assign a specification to a given product  
+
+
+Description: This endpoint allows a user to assign a specification to a given product
+Path: `/specs/assign/:productId/:specId`  
+Method: POST  
+Status: 200
+
+> Response
+```
+{
+  "message": "The specification has been successfully assigned to the product",
+  "product": {
+    // product object goes here, check the format on the endpoint of getting a specific product
+  },
+  "status": 200
+}
+```
+
+### Unassign a specification to a given product  
+
+
+Description: This endpoint allows a user to assign a specification to a given product
+Path: `/specs/unassign/:productId/:specId`  
+Method: POST  
+Status: 200
+
+> Response
+```
+{
+  "message": "You have successfully removed a specification to the product",
+  "product": {
+    // product object goes here, check the format on the endpoint of getting a specific product
+  },
+  "status": 200
+}
+```
+
+## :necktie: Product additional specs
+> All products in a given sub category will not have the same default set of specifications. Additional specs will allow sellers to more details on the product
+
+
+### :heavy_plus_sign: Create additional spec
+
+Description: This endpoint allows a user to create additional specs on a specific product
+Path: `/additionalspecs/:productId`  
+Method: POST  
+Status: 201
+
+> Request body
+```
+{
+  "name": "Weight",
+  "description": "1.4Kg",
+  "productId": 1,
+  "userId": 1,
+}
+```
+
+> Response
+```
+{
+  "message": "You have successfully added an additional specification to this product",
+  "additionalspec": {
+    "id": 1,
+    "name": "Weight",
+    "value": "1.4Kg",
+    "productId": 1,
+    "userId": 1,
+  },
+  "status": 201
+}
+```
+
+### :x: Remove an additional specification from a product
+
+Description: This endpoint allows a user to remove an additional specs on a specific product
+Path: `/additionalspecs/:productId/:id`  
+Method: DELETE  
+Status: 200
+
+> Response
+```
+{
+  "message": "You have successfully removed an additional specification to this product",
+  "additionalSpecs":[
+    {
+      "id": 1,
+      "name": "Weight",
+      "value": "1.4Kg",
+      "productId": 1,
+      "userId": 1,
+    },
+    {
+      "id": 1,
+      "name": "Something",
+      "value": "Value of something",
+      "productId": 1,
+      "userId": 1,
+    }
+  ],
+  "status": 200
+}
+```
+
+## :necktie: Product Reviews
+> Customer reviews on products
+
+### :heavy_plus_sign: Create a review
+
+Description: This endpoint allows a user to create a product review  
+Path: `/review`  
+Method: POST  
+Status: 201
+
+> Request body
+```
+{
+  "star": 4, // Position star option: 1, 2, 3, 4, 5
+  "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
+  "productId": 1,
+  "userId": 1,
+}
+```
+
+> Response
+```
+{
+  "message": "Thank you for reviewing this product.",
+  "review": {
+    "id": 1,
+    "star": 4, // Position star option: 1, 2, 3, 4, 5
+    "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
+    "productId": 1,
+    "userId": 1,
+  },
+  "status": 201
+}
+```
+
+> Note :rotating_light::rotating_light: 
+> :round_pushpin: Every time a user creates a review, calculate a summary of all available reviews for that product and update the product record with that value
+> Formula: `star = sum(reviews)/n` where n is a number of reviews available
+> Example of star in product table: `"star": 3.2`
+
+### :pencil: Edit a review
+
+Description: This endpoint allows a user to edit a product review  
+Path: `/review/:reviewId`  
+Method: PATCH // only updates the fields that were supplied 
+Status: 200
+
+> Request body
+```
+{
+  "star": 4, // Position star option: 1, 2, 3, 4, 5
+  "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
+  "productId": 1,
+  "userId": 1,
+}
+```
+
+> Response
+```
+{
+  "message": "Thank you for reviewing this product.",
+  "review": {
+    "id": 1,
+    "star": 3, // Position star option: 1, 2, 3, 4, 5
+    "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
+    "productId": 1,
+    "userId": 1,
+  },
+  "status": 200
+}
+```
+
+### Get a list of review by product
+
+Description: This endpoint allows a user to retrieve product reviews
+Path: `/review`  
+Method: GET
+Status: 200
+
+> Response
+```
+{
+  "message": "Reviews have been retrieved successfully",
+  "reviews": [
+    {
+      "id": 1,
+      "star": 3,
+      "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
+      "productId": 1,
+      "userId": 1,
+    },
+    {
+      "id": 2,
+      "star": 5,
+      "review": "The headset, extra ear bud cushions, a cheezy manual, and the AC charging cable",
+      "productId": 1,
+      "userId": 1,
+    },
+  ],
+  "status": 200
+}
+```
+
+### :x: Delete a review
+
+Description: This endpoint allows a user to delete a review 
+Path: `/review/:reviewId`  
+Method: DELETE  
+Status: 200
+
+> Response
+```
+{
+  "message": "You have successfully deleted the review",
+  "status": 200
+}
+```
+
+:boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  
+
+## :necktie: Search Product
+> Product search: coming soon
+
+### Search Parameters
+#### Default search
+#### By category
+#### By Brand
+#### By tag
+#### By variation
+
+### Search sorting options
+#### Default sorting: New in
+#### Best rating
+#### Lower price
+#### Lower price
+
+:boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  
