@@ -1299,9 +1299,12 @@ Status: 201
 }
 ```
 
-> Note :rotating_light::rotating_light: 
-> :round_pushpin: Every time a user creates a review, calculate a summary of all available reviews for that product and update the product record with that value
-> Formula: `star = sum(reviews)/n` where n is a number of reviews available
+> Note :rotating_light::rotating_light:  
+
+> Every time a user creates a review, calculate a summary of all available reviews for that product and update the product record with that value
+
+> Formula: `star = sum(reviews)/n` where `n` is a number of reviews available
+
 > Example of star in product table: `"star": 3.2`
 
 ### :pencil: Edit a review
