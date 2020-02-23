@@ -365,7 +365,6 @@ Status: 201
     "id": "samsung-galaxy-s2-uuid", // Build slug-based unique identifier from the product name plus a 6 chars uuid
     "name": "Samsung Galaxy S2",
     "description": "description of the product",
-    "tin" 123123,
     "avatar": "avatar.png",
     "photos": ["arrayOfPhotos"],
     "location": "province, district, sector",
@@ -422,7 +421,6 @@ Status: 201
     "id": "samsung-galaxy-s2-uuid",
     "name": "Samsung Galaxy S2: Edited",
     "description": "description of the product",
-    "tin" 123123,
     "avatar": "avatar.png",
     "photos": ["arrayOfPhotos"],
     "location": "province, district, sector",
@@ -470,7 +468,6 @@ Status: 200
     "id": "samsung-galaxy-s2-uuid",
     "name": "Samsung Galaxy S2",
     "description": "description of the product",
-    "tin" 123123,
     "avatar": "avatar.png",
     "photos": ["arrayOfPhotos"],
     "location": "province, district, sector",
@@ -586,7 +583,6 @@ Status: 200
       "id": "samsung-galaxy-s2-uuid",
       "name": "Samsung Galaxy S2",
       "description": "description of the product",
-      "tin" 123123,
       "avatar": "avatar.png",
       "allow_discount": true,
       "discounted_percent": 00.0,
@@ -1299,7 +1295,7 @@ Status: 201
 }
 ```
 
-> Note :rotating_light::rotating_light:  
+:rotating_light::rotating_light: Notes :rotating_light::rotating_light:  
 
 > Every time a user creates a review, calculate a summary of all available reviews for that product and update the product record with that value
 
