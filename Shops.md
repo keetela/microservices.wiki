@@ -579,7 +579,7 @@ Status: 200
 ###  Get list of products
 
 Description: This endpoint allows a user to fetch a list of products
-Path: `/products?category=fashion&limit=32&offset=0`  
+Path: `/products?limit=32&offset=0`  
 Method: GET  
 Status: 200
 
@@ -708,6 +708,72 @@ Status: 200
       },
     }
   ]
+  "status": 200
+}
+```
+
+
+###  Get list of products by shop
+
+Description: This endpoint allows a user to fetch a list of products
+Path: `/shops/:shop_slug/products?limit=32&offset=0`  
+Method: GET  
+Status: 200
+
+> Response
+```
+{
+  "message": "You have retrieved products successfully",
+  "products": [
+    {
+      "id": "samsung-galaxy-s2-uuid",
+      "name": "Samsung Galaxy S2",
+      "description": "description of the product",
+      "avatar": "avatar.png",
+      "allow_discount": true,
+      "discounted_percent": 00.0,
+      "star": 3.2, // this value is updated when a user creates a review
+      "quantity": 90, // available quality in stock, NULL is not provided
+      "status": "published", // if not authenticated or : retrieve only published ones, if authenticated and he is admin: list all(drafts, published, and deleted), if authenticated and he is admin: list all(drafts, published, and deleted), 
+      "userId": 1,
+      "user": {
+        "id": 1,
+        "names": "John Doe",
+        "username": "john-1836",
+        "email": "john@doe.com",
+        "phone_number": "078------",
+        "profile": "image",
+        "username": "username",
+        "bio": "bio"
+      },
+      "categoryId": 1,
+      "category": {
+        "id": 2,
+        "name": "Mobile Phones",
+        "parentCategoryId": 1,
+        "parentCategory": {
+          "id": 2,
+          "name": "Electronics",
+          "description": "description of the category",
+        }
+      },
+      "variations": [
+        {
+          "id": 1,
+          "name": "color",
+          "value": ["black", "gray", "yellow"],
+          "userId": 1,
+        }
+      ],
+      "brandId": 1,
+      "brand": {
+        "id": 1,
+        "name": "Samsung",
+        "logo": "logo.png",
+      },
+    }
+  ],
+  "count": 65, // number of available products
   "status": 200
 }
 ```
