@@ -19,11 +19,11 @@ Status: 201
   "tin" 123123,
   "photos": ["arrayOfPhotos"],
   "location": "province, district, sector",
-  "map": "google-map code pin",
+  "longitude": "",
+  "latitude": "",
   "userId": 1,
 }
 ```
-
 > Response
 ```
 {
@@ -36,7 +36,8 @@ Status: 201
     "tin" 123123,
     "photos": ["arrayOfPhotos"],
     "location": "province, district, sector",
-    "map": "google-map code pin",
+    "longitude": "",
+    "latitude": "",
     "userId": 1,
     "status": "active", // [active or inactive] shops with inactive status will not appear on public[excepts when admins are listing shops], 
   },
@@ -70,7 +71,8 @@ Status: 200
     "tin" 123123,
     "photos": ["arrayOfPhotos"],
     "location": "province, district, sector",
-    "map": "google-map code pin",
+    "longitude": "",
+    "latitude": "",
     "userId": 1,
     "status" : "active"
   },
@@ -114,7 +116,8 @@ Status: 200
     "tin" 123123,
     "photos": ["arrayOfPhotos"],
     "location": "province, district, sector",
-    "map": "google-map code pin",
+    "longitude": "",
+    "latitude": "",
     "userId": 1,
     "status" : "active"
   },
@@ -156,7 +159,8 @@ Status: 200
       "tin" 123123,
       "photos": ["arrayOfPhotos"],
       "location": "province, district, sector",
-      "map": "google-map code pin",
+      "longitude": "",
+      "latitude": "",
       "userId": 1,
       "status" : "active",
       "owner": {
@@ -367,12 +371,22 @@ Status: 201
     "description": "description of the product",
     "avatar": "avatar.png",
     "photos": ["arrayOfPhotos"],
-    "location": "province, district, sector",
-    "map": "google-map code pin",
     "allow_discount": true,
     "discounted_percent": 00.0,
-    "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
-    "userId": 1,
+    "status": "draft", // [draft, published, deleted], default value is "draft"
+    "shopId": 1,
+    "shop": {
+      "id": 1,
+      "name": "Samsung Supermarket Ltd",
+      "slug": "samsung-supermarket",
+      "tin" 123123,
+      "photos": ["arrayOfPhotos"],
+      "location": "province, district, sector",
+      "longitude": "",
+      "latitude": "",
+      "userId": 1,
+      "status" : "active"
+    },
     "categoryId": 1,
     "category": {
       "id": 2,
@@ -409,7 +423,8 @@ Status: 201
   "description": "description of the product", // don't limit number of characters
   "price" 400,
   "userId": 1,
-  "categoryId": 2
+  "categoryId": 2,
+  "status": "published"
 }
 ```
 
@@ -423,13 +438,23 @@ Status: 201
     "description": "description of the product",
     "avatar": "avatar.png",
     "photos": ["arrayOfPhotos"],
-    "location": "province, district, sector",
-    "map": "google-map code pin",
     "allow_discount": true,
     "star": NULL,
     "discounted_percent": 00.0,
-    "status": "active", // [active or inactive] products with inactive status will not appear on public[excepts when admins are retrieving them], 
-    "userId": 1,
+    "status": "draft", // [draft, published, deleted], default value is "draft"
+    "shopId": 1,
+    "shop": {
+      "id": 1,
+      "name": "Samsung Supermarket Ltd",
+      "slug": "samsung-supermarket",
+      "tin" 123123,
+      "photos": ["arrayOfPhotos"],
+      "location": "province, district, sector",
+      "longitude": "",
+      "latitude": "",
+      "userId": 1,
+      "status" : "active"
+    },
     "categoryId": 1,
     "category": {
       "id": 2,
@@ -470,15 +495,13 @@ Status: 200
     "description": "description of the product",
     "avatar": "avatar.png",
     "photos": ["arrayOfPhotos"],
-    "location": "province, district, sector",
-    "map": "google-map code pin",
     "allow_discount": true,
     "discounted_percent": 00.0,
     "star": NULL,
     "quantity": 90, // available quality in stock, NULL is not provided
     "status": "draft", // [draft, published, deleted], default value is "draft"
-    "userId": 1,
-    "user": {
+    "shopId": 1,
+    "shop": {
       "id": 1,
       "names": "John Doe",
       "username": "john-1836",
@@ -598,16 +621,18 @@ Status: 200
       "star": 3.2, // this value is updated when a user creates a review
       "quantity": 90, // available quality in stock, NULL is not provided
       "status": "published", // if not authenticated or : retrieve only published ones, if authenticated and he is admin: list all(drafts, published, and deleted), if authenticated and he is admin: list all(drafts, published, and deleted), 
-      "userId": 1,
-      "user": {
+      "shopId": 1,
+      "shop": {
         "id": 1,
-        "names": "John Doe",
-        "username": "john-1836",
-        "email": "john@doe.com",
-        "phone_number": "078------",
-        "profile": "image",
-        "username": "username",
-        "bio": "bio"
+        "name": "Samsung Supermarket Ltd",
+        "slug": "samsung-supermarket",
+        "tin" 123123,
+        "photos": ["arrayOfPhotos"],
+        "location": "province, district, sector",
+        "longitude": "",
+        "latitude": "",
+        "userId": 1,
+        "status" : "active"
       },
       "categoryId": 1,
       "category": {
@@ -670,16 +695,18 @@ Status: 200
       "star": 3.2, // this value is updated when a user creates a review
       "quantity": 90, // available quality in stock, NULL is not provided
       "status": "published", // if authenticated and admin: list all(drafts, published, and deleted) products, if authenticated and a seller: list all my(drafts, published) products ==> deleted ones are removed, 
-      "userId": 1,
-      "user": {
+      "shopId": 1,
+      "shop": {
         "id": 1,
-        "names": "John Doe",
-        "username": "john-1836",
-        "email": "john@doe.com",
-        "phone_number": "078------",
-        "profile": "image",
-        "username": "username",
-        "bio": "bio"
+        "name": "Samsung Supermarket Ltd",
+        "slug": "samsung-supermarket",
+        "tin" 123123,
+        "photos": ["arrayOfPhotos"],
+        "location": "province, district, sector",
+        "longitude": "",
+        "latitude": "",
+        "userId": 1,
+        "status" : "active"
       },
       "categoryId": 1,
       "category": {
@@ -734,17 +761,19 @@ Status: 200
       "discounted_percent": 00.0,
       "star": 3.2, // this value is updated when a user creates a review
       "quantity": 90, // available quality in stock, NULL is not provided
-      "status": "published", // if not authenticated or : retrieve only published ones, if authenticated and he is admin: list all(drafts, published, and deleted), if authenticated and he is admin: list all(drafts, published, and deleted), 
-      "userId": 1,
-      "user": {
+      "status": "published", // if not authenticated or : retrieve only published ones, if authenticated and he is admin: list all(drafts, published, and deleted), if authenticated and he is admin: list all(drafts, published, and deleted),
+      "shopId": 1,
+      "shop": {
         "id": 1,
-        "names": "John Doe",
-        "username": "john-1836",
-        "email": "john@doe.com",
-        "phone_number": "078------",
-        "profile": "image",
-        "username": "username",
-        "bio": "bio"
+        "name": "Samsung Supermarket Ltd",
+        "slug": "samsung-supermarket",
+        "tin" 123123,
+        "photos": ["arrayOfPhotos"],
+        "location": "province, district, sector",
+        "longitude": "",
+        "latitude": "",
+        "userId": 1,
+        "status" : "active"
       },
       "categoryId": 1,
       "category": {
