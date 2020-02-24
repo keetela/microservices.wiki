@@ -129,7 +129,7 @@ Status: 200
   },
   "products": [
     {
-      // list of first 30 products,
+      // list of first 32 products,
     }
   ]
   "status": 200
@@ -579,10 +579,9 @@ Status: 200
 ###  Get list of products
 
 Description: This endpoint allows a user to fetch a list of products
-Path: `/products`  
+Path: `/products?category=fashion&limit=32&offset=0`  
 Method: GET  
 Status: 200
-
 
 > Response
 ```
@@ -636,18 +635,25 @@ Status: 200
         "logo": "logo.png",
       },
     }
-  ]
+  ],
+  "count": 37, // number of available products
   "status": 200
 }
 ```
 
+###### Note: Building query to retrieve products
+> Path: `/products?category=fashion&tag=women&limit=32&offset=0`
+> 1. If the url is `/products`, retrieve first 32 products by recent added
+> 2. If category is provided in the query, e.g.: `/products?category=shirt`, retrieve first 32 products in the given path and apply filter by recent added
+> 2. If tag is provided in the query, e.g.: `/products?tag=women`, retrieve first 32 products in the given path and  apply filter by recent added
+> 3. If limit and offset are provided, like: `&limit=32&offset=0`, retrieve products applying those parameters
+
 ###  Get list of products: Only when you are authenticated
 
 Description: This endpoint allows authenticated user to fetch a list of products
-Path: `/products/:username/all`  
+Path: `/products/:username/all?limit=32&offset=0`  `  
 Method: GET  
 Status: 200
-
 
 > Response
 ```
@@ -965,7 +971,7 @@ Status: 200
   },
   "products": [
     {
-      // list of first 30 products,
+      // list of first 32 products,
     }
   ]
   "status": 200
@@ -1082,7 +1088,7 @@ Status: 200
   },
   "products": [
     {
-      // list of first 30 products,
+      // list of first 32 products,
     }
   ]
   "status": 200
@@ -1469,20 +1475,71 @@ Status: 200
 :boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  
 
 ## :necktie: Search Product
-> Product search: coming soon
+> Advanced products search
 
-### Search Parameters
-#### Default search
-#### By category
-#### By Brand
-#### By tag
-#### By variation
-#### By shop
+Description: This endpoint allows a user to delete a review  
+Path: `/search?key=kitenge&rating=2-5&sort_price=upward`    
+Method: GET   
+Status: 200  
 
-### Search sorting options
-#### Default sorting: New in
-#### Best rating
-#### Lower price
-#### Lower price
+> Response
+
+> Response object must be the same as fetching all products: Check /GET with path `/products`
+
+#### :necktie: Building search parameters
+
+Returns most recent products globally by default(i.e.: if no parameter provided), provide search key and sorting params to filter results
+
+> Apply only provided parameters: This `/search?search=kitenge` should work and also, `/search?search=kitenge&price=low_to_high&rating=3-5`
+
+Query Parameters:
+
+Search key:
+
+`?key=Ibitenge bishya`   _// allow empty space_
+
+Filter by category:
+
+`?category=shirt`
+
+Filter by brand:
+
+`?brand=moshions`
+
+Filter by tag:
+
+`?tag=women`
+
+Filter by variations:
+> all variations variable must start by `variant_`. Example: `variant_color=black` or `variant_size=L`
+
+`?variant_color=gray`
+
+Filter by new added:
+
+`?sort=newest`
+
+Filter by lowest price:
+
+`?price=low_to_high`
+
+Filter by hight price:
+
+`?price=high_to_low`
+
+Filter by rating:
+
+
+`?rating=3-5`
+
+> Possible star rating: 1-5, 2-5, 3-5, 4-5
+
+Limit number of products (default is 32):
+
+`?limit=32`
+
+Offset/skip number of products (default is 0):
+
+`?offset=0`
 
 :boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  :boom: :boom: :boom: :boom: :boom: :boom:  
