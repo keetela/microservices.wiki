@@ -3,12 +3,34 @@
 
 ## :bank: Shops
 
+#### Interface 
+
+```
+export interface shops {
+  id?: string,
+  name: string
+  description: string
+  slug: string
+  tin: number
+  logo: string
+  photos: Array<string>
+  longitude: string
+  latitude: string
+  location: string
+  status: boolean
+  user_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
+
 ### :heavy_plus_sign: Create shop
 
 Description: This endpoint allows a user to create a shop  
 Path: `/shops`  
 Method: POST  
 Status: 201
+
 
 > Request body
 ```
@@ -21,7 +43,7 @@ Status: 201
   "location": "province, district, sector",
   "longitude": "",
   "latitude": "",
-  "userId": 1,
+  "user_id": 1,
 }
 ```
 > Response
@@ -38,7 +60,7 @@ Status: 201
     "location": "province, district, sector",
     "longitude": "",
     "latitude": "",
-    "userId": 1,
+    "user_id": 1,
     "status": "active", // [active or inactive] shops with inactive status will not appear on public[excepts when admins are listing shops], 
   },
   "status": 201
@@ -73,7 +95,7 @@ Status: 200
     "location": "province, district, sector",
     "longitude": "",
     "latitude": "",
-    "userId": 1,
+    "user_id": 1,
     "status" : "active"
   },
   "status": 200
@@ -118,7 +140,7 @@ Status: 200
     "location": "province, district, sector",
     "longitude": "",
     "latitude": "",
-    "userId": 1,
+    "user_id": 1,
     "status" : "active"
   },
   "owner": {
@@ -161,7 +183,7 @@ Status: 200
       "location": "province, district, sector",
       "longitude": "",
       "latitude": "",
-      "userId": 1,
+      "user_id": 1,
       "status" : "active",
       "owner": {
         "id": 1,
@@ -178,7 +200,38 @@ Status: 200
 }
 ```
 
+##  :open_file_folder: Category Types
+> Manage category types in firebase
+
+
+### Object interface of types
+```
+export interface types {
+  id?: string,
+  name: string
+  slug: string
+  avatar?: string
+  cover?: string
+  user_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
+
 ##  :open_file_folder: Categories
+
+```
+export interface categories {
+  id?: string,
+  name: string
+  description: string
+  slug: string
+  avatar?: string
+  user_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
 
 ### :heavy_plus_sign: Create a category
 
@@ -194,7 +247,7 @@ Status: 201
   "description": "description of the category",
   "slug": "electronics", // Human-friendly unique identifier, it must be in lowercase, and separated by hyphen(-) sign if it composed by more than one words
   "avatar": "avatar",
-  "userId": 1,
+  "user_id": 1,
 }
 ```
 
@@ -208,7 +261,7 @@ Status: 201
     "slug": "electronics", // Human-friendly unique identifier, it must be in lowercase, and separated by hyphen(-) sign if it composed by more than one words
     "description": "description of the category",
     "avatar": "avatar.png",
-    "userId": 1,
+    "user_id": 1,
   },
   "status": 201
 }
@@ -228,7 +281,7 @@ Status: 201
   "description": "description of a sub category",
   "slug": "electronics", // Human-friendly unique identifier, it must be in lowercase, and separated by hyphen(-) sign if it composed by more than one words
   "avatar": "avatar",
-  "userId": 1,
+  "user_id": 1,
 }
 ```
 
@@ -238,12 +291,11 @@ Status: 201
   "message":"You have created a sub category successfully",
   "category": {
     "id": 2,
-    "parentCategoryId": 1,
     "name": "Electronics",
     "description": "description of the category",
     "slug": "electronics",
     "avatar": "avatar.png",
-    "userId": 1,
+    "user_id": 1,
   },
   "status": 201
 }
@@ -272,10 +324,9 @@ Status: 200
   "category": {
     "id": 1,
     "name": "Electronics Updated",
-    "parentCategoryId": 1 or NULL,
     "description": "description of the category",
     "avatar": "avatar.png",
-    "userId": 1,
+    "user_id": 1,
   },
   "status": 200
 }
@@ -316,7 +367,7 @@ Status: 200
     "slug": "electronics",
     "description": "Description of the category",
     "avatar": "avatar",
-    "userId": 1,
+    "user_id": 1,
   },
   "subCategories": [
     {
@@ -325,7 +376,7 @@ Status: 200
       "slug": "electronics",
       "description": "Description of the category",
       "avatar": "avatar",
-      "userId": 1,
+      "user_id": 1,
     },
     {
       "id": 1,
@@ -333,7 +384,7 @@ Status: 200
       "slug": "fashion",
       "description": "Description of the category",
       "avatar": "avatar",
-      "userId": 1,
+      "user_id": 1,
     },
   ]
   "status": 200
@@ -342,6 +393,28 @@ Status: 200
 
 ## :chart: Products
 > Manage products
+
+#### Interface
+```
+export interface products {
+  id?: string
+  slug: string
+  name: string
+  description: string
+  price: number
+  avatar?: string
+  photos?: Array<string>
+  shop_id: string
+  category_id: string
+  brand_id?: string
+  rating?: number
+  allow_discount?: boolean
+  discounted_percent?: number
+  quantity?: number
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
 
 ### :heavy_plus_sign: Create a product
 
@@ -356,8 +429,8 @@ Status: 201
   "name": "Samsung Galaxy S2",
   "description": "description of the product", // don't limit number of characters
   "price" 400,
-  "userId": 10f68143-9c36-4755-9bc2-52fffc651a08,
-  "categoryId": 2
+  "user_id": 10f68143-9c36-4755-9bc2-52fffc651a08,
+  "category_id": 2
 }
 ```
 
@@ -373,8 +446,9 @@ Status: 201
     "photos": ["arrayOfPhotos"],
     "allow_discount": true,
     "discounted_percent": 00.0,
+    "products_available": 23 // available products in the store
     "status": "draft", // [draft, published, deleted], default value is "draft"
-    "shopId": 1,
+    "shop_id": 1,
     "shop": {
       "id": 1,
       "name": "Samsung Supermarket Ltd",
@@ -384,25 +458,16 @@ Status: 201
       "location": "province, district, sector",
       "longitude": "",
       "latitude": "",
-      "userId": 1,
+      "user_id": 1,
       "status" : "active"
     },
-    "categoryId": 1,
+    "category_id": 1,
     "category": {
       "id": 2,
       "name": "Mobile Phones",
       "description": "description of the category",
       "avatar": "avatar.png",
-      "userId": 2,
-      "parentCategoryId": 1,
-      "parentCategory": {
-        "id": 2,
-        "name": "Electronics",
-        "description": "description of the category",
-        "avatar": "avatar.png",
-        "userId": 1,
-        "parentCategoryId": null,
-      }
+      "user_id": 2,
     }
   },
   "status": 201
@@ -422,8 +487,8 @@ Status: 201
   "name": "Samsung Galaxy S2",
   "description": "description of the product", // don't limit number of characters
   "price" 400,
-  "userId": 1,
-  "categoryId": 2,
+  "user_id": 1,
+  "category_id": 2,
   "status": "published"
 }
 ```
@@ -442,7 +507,7 @@ Status: 201
     "star": NULL,
     "discounted_percent": 00.0,
     "status": "draft", // [draft, published, deleted], default value is "draft"
-    "shopId": 1,
+    "shop_id": 1,
     "shop": {
       "id": 1,
       "name": "Samsung Supermarket Ltd",
@@ -452,25 +517,16 @@ Status: 201
       "location": "province, district, sector",
       "longitude": "",
       "latitude": "",
-      "userId": 1,
+      "user_id": 1,
       "status" : "active"
     },
-    "categoryId": 1,
+    "category_id": 1,
     "category": {
       "id": 2,
       "name": "Mobile Phones",
       "description": "description of the category",
       "avatar": "avatar.png",
-      "userId": 2,
-      "parentCategoryId": 1,
-      "parentCategory": {
-        "id": 2,
-        "name": "Electronics",
-        "description": "description of the category",
-        "avatar": "avatar.png",
-        "userId": 1,
-        "parentCategoryId": null,
-      }
+      "user_id": 2,
     }
   },
   "status": 201
@@ -500,7 +556,7 @@ Status: 200
     "star": NULL,
     "quantity": 90, // available quality in stock, NULL is not provided
     "status": "draft", // [draft, published, deleted], default value is "draft"
-    "shopId": 1,
+    "shop_id": 1,
     "shop": {
       "id": 1,
       "names": "John Doe",
@@ -511,24 +567,15 @@ Status: 200
       "username": "username",
       "bio": "bio"
     },
-    "categoryId": 1,
+    "category_id": 1,
     "category": {
       "id": 2,
       "name": "Mobile Phones",
       "description": "description of the category",
       "avatar": "avatar.png",
-      "userId": 2,
-      "parentCategoryId": 1,
-      "parentCategory": {
-        "id": 2,
-        "name": "Electronics",
-        "description": "description of the category",
-        "avatar": "avatar.png",
-        "userId": 1,
-        "parentCategoryId": null,
-      }
+      "user_id": 2,
     },
-    "brandId": 1,
+    "brand_id": 1,
     "brand": {
       "id": 1,
       "name": "Samsung",
@@ -541,42 +588,43 @@ Status: 200
         "name": "Something",
         "description": "description of the tag",
         "avatar": "avatar.png",
-        "userId": 1,
+        "user_id": 1,
       },
       {
         "id": 1,
         "name": "Something1",
         "description": "description of the tag",
         "avatar": "avatar.png",
-        "userId": 1,
+        "user_id": 1,
       },
     ]
-    "variations": [
+    "product_variations": [
       {
         "id": 1,
-        "name": "color",
-        "value": ["black", "gray", "yellow"],
-        "userId": 1,
+        "name": "size",
+        "value": ["M", "L"]
+        "product_id": 1,
+        "variation_id": 1,
       },
-    ]
+    ],
     "specs": [
       {
         "id": 1,
         "name": "OS",
         "value": "Android",
-        "userId": 1,
+        "user_id": 1,
       },
       {
         "id": 1,
         "name": "Model",
         "value": "XGODY P30",
-        "userId": 1,
+        "user_id": 1,
       },
       {
         "id": 1,
         "name": "Battery",
         "value": "2800mAh",
-        "userId": 1,
+        "user_id": 1,
       }
     ],
     "additionalSpecs": [
@@ -596,7 +644,7 @@ Status: 200
 }
 ```
 
-> Note: Difference between variations and specs: Variations are set of possible options a user can choose when they are buying an item: e.g.: a user choose to buy a black iPhone an 64GB memory in a given iPhone model but they don't have option to choose different size of the screen. So specs are additional specification of an item a user need to know 
+> Note: Difference between variations and specs: Variations are set of possible options a user can choose when they are buying an item: e.g.: a user choose to buy a black or gray material color for a given iPhone model but they don't have option to choose different size of the screen. So specs are additional specification of an item a user need to know
 
 
 ###  Get list of products
@@ -618,10 +666,10 @@ Status: 200
       "avatar": "avatar.png",
       "allow_discount": true,
       "discounted_percent": 00.0,
-      "star": 3.2, // this value is updated when a user creates a review
+      "rating": 3.2, // this value is updated when a user creates a review
       "quantity": 90, // available quality in stock, NULL is not provided
       "status": "published", // if not authenticated or : retrieve only published ones, if authenticated and he is admin: list all(drafts, published, and deleted), if authenticated and he is admin: list all(drafts, published, and deleted), 
-      "shopId": 1,
+      "shop_id": 1,
       "shop": {
         "id": 1,
         "name": "Samsung Supermarket Ltd",
@@ -631,29 +679,24 @@ Status: 200
         "location": "province, district, sector",
         "longitude": "",
         "latitude": "",
-        "userId": 1,
+        "user_id": 1,
         "status" : "active"
       },
-      "categoryId": 1,
+      "category_id": 1,
       "category": {
         "id": 2,
         "name": "Mobile Phones",
-        "parentCategoryId": 1,
-        "parentCategory": {
-          "id": 2,
-          "name": "Electronics",
-          "description": "description of the category",
-        }
       },
-      "variations": [
+      "product_variations": [
         {
           "id": 1,
-          "name": "color",
-          "value": ["black", "gray", "yellow"],
-          "userId": 1,
-        }
+          "name": "size",
+          "value": ["M", "L"]
+          "product_id": 1,
+          "variation_id": 1,
+        },
       ],
-      "brandId": 1,
+      "brand_id": 1,
       "brand": {
         "id": 1,
         "name": "Samsung",
@@ -695,7 +738,7 @@ Status: 200
       "star": 3.2, // this value is updated when a user creates a review
       "quantity": 90, // available quality in stock, NULL is not provided
       "status": "published", // if authenticated and admin: list all(drafts, published, and deleted) products, if authenticated and a seller: list all my(drafts, published) products ==> deleted ones are removed, 
-      "shopId": 1,
+      "shop_id": 1,
       "shop": {
         "id": 1,
         "name": "Samsung Supermarket Ltd",
@@ -705,29 +748,24 @@ Status: 200
         "location": "province, district, sector",
         "longitude": "",
         "latitude": "",
-        "userId": 1,
+        "user_id": 1,
         "status" : "active"
       },
-      "categoryId": 1,
+      "category_id": 1,
       "category": {
         "id": 2,
         "name": "Mobile Phones",
-        "parentCategoryId": 1,
-        "parentCategory": {
-          "id": 2,
-          "name": "Electronics",
-          "description": "description of the category",
-        }
       },
-      "variations": [
+      "product_variations": [
         {
           "id": 1,
-          "name": "color",
-          "value": ["black", "gray", "yellow"],
-          "userId": 1,
-        }
+          "name": "size",
+          "value": ["M", "L"]
+          "product_id": 1,
+          "variation_id": 1,
+        },
       ],
-      "brandId": 1,
+      "brand_id": 1,
       "brand": {
         "id": 1,
         "name": "Samsung",
@@ -762,7 +800,7 @@ Status: 200
       "star": 3.2, // this value is updated when a user creates a review
       "quantity": 90, // available quality in stock, NULL is not provided
       "status": "published", // if not authenticated or : retrieve only published ones, if authenticated and he is admin: list all(drafts, published, and deleted), if authenticated and he is admin: list all(drafts, published, and deleted),
-      "shopId": 1,
+      "shop_id": 1,
       "shop": {
         "id": 1,
         "name": "Samsung Supermarket Ltd",
@@ -772,29 +810,24 @@ Status: 200
         "location": "province, district, sector",
         "longitude": "",
         "latitude": "",
-        "userId": 1,
+        "user_id": 1,
         "status" : "active"
       },
-      "categoryId": 1,
+      "category_id": 1,
       "category": {
         "id": 2,
         "name": "Mobile Phones",
-        "parentCategoryId": 1,
-        "parentCategory": {
-          "id": 2,
-          "name": "Electronics",
-          "description": "description of the category",
-        }
       },
-      "variations": [
+      "product_variations": [
         {
           "id": 1,
-          "name": "color",
-          "value": ["black", "gray", "yellow"],
-          "userId": 1,
-        }
+          "name": "size",
+          "value": ["M", "L"]
+          "product_id": 1,
+          "variation_id": 1,
+        },
       ],
-      "brandId": 1,
+      "brand_id": 1,
       "brand": {
         "id": 1,
         "name": "Samsung",
@@ -827,6 +860,20 @@ Status: 200
 ## :dizzy: Product variations
 > Variations assigned to a product
 
+#### Interface
+```
+export interface variations {
+  id?: string
+  name: string
+  values: Array<string>
+  description: string
+  user_id: string
+  category_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
+
 ### :heavy_plus_sign: Create a sub category variation
 
 Description: This endpoint allows admin to create a sub category variation 
@@ -840,7 +887,7 @@ Status: 201
   "name": "Size",
   "value": ["S", "M", "L"],
   "description": "description of variation",
-  "userId": 1,
+  "user_id": 1,
 }
 ```
 
@@ -848,13 +895,13 @@ Status: 201
 ```
 {
   "message": "You have created a sub category variation successfully",
-  "brand": {
+  "variations": {
     "id": 1,
     "name": "Size",
     "value": ["S", "M", "L"],
     "description": "description of variation",
-    "userId": 1,
-    "categoryId": 1,
+    "user_id": 1,
+    "category_id": 1,
   },
   "status": 201
 }
@@ -883,8 +930,8 @@ Status: 200
     "name": "Size",
     "value": ["S", "M", "L", "XL"]
     "description": "description of variation",
-    "userId": 1,
-    "categoryId": 1,
+    "user_id": 1,
+    "category_id": 1,
   },
   "status": 200
 }
@@ -893,7 +940,7 @@ Status: 200
 ### Get variations of a specific subcategory
 
 Description: This endpoint allows a user to get variations of a give subcategory  
-Path: `/variations/:categoryId`    
+Path: `/variations/:category_id`    
 Method: GET    
 Status: 200  
 
@@ -927,20 +974,84 @@ Status: 200
 ```
 {
   "message": "You have successfully removed a value in a set of  sub category variations",
-  "brand": {
+  "variation": {
     "id": 1,
     "name": "Size",
     "value": ["M", "L", "XL"]
     "description": "description of variation",
-    "userId": 1,
-    "categoryId": 1,
+    "user_id": 1,
+    "category_id": 1,
   },
+  "status": 200
+}
+```
+### Assign variations to a given product
+> This will take available variations for a given category and assign it to a product
+
+#### Interface
+```
+export interface productVariations {
+  id?: string
+  name: string
+  values: Array<string>
+  description: string
+  user_id: string
+  category_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
+
+Description: This endpoint allows a sellers to assign variations to a product
+Path: `/product-variations/assign/:product_id/:variation_id`  
+Method: POST  
+Status: 201
+
+> Response
+```
+{
+  "message": "Variation has been assigned to the product successfully",
+  "product_variation": {
+    "id": 1,
+    "name": "Size",
+    "value": ["M", "L"]
+    "product_id": 1,
+    "variation_id": 1,
+  },
+  "status": 201
+}
+```
+
+### Delete variations to a given product
+
+Description: This endpoint allows a sellers to assign variations to a product
+Path: `/product-variations/delete/:productVariation_id`  
+Method: DELETE  
+Status: 200
+
+> Response
+```
+{
+  "message": "You have deleted product variations to this product",
   "status": 200
 }
 ```
 
 ## :pushpin: Brands
 > Managing product brands
+
+#### Interface
+```
+export interface brands {
+  id?: string
+  name: string
+  description: string
+  logo?: string
+  user_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
 
 ### :heavy_plus_sign: Create a brand
 
@@ -955,8 +1066,7 @@ Status: 201
   "name": "Samsung",
   "description": "description of the brand",
   "logo": "logo.png",
-  "categoryIds": ["subcategoryIds"], // In which categories, this brands applies: e.g: Samsung can produce: Phones, fridges, TVs, etc.
-  "userId": 1,
+  "user_id": 1,
 }
 ```
 
@@ -969,23 +1079,7 @@ Status: 201
     "name": "Samsung",
     "description": "description of the brand",
     "logo": "logo.png",
-    "userId": 1,
-    "categories": [
-      {
-        "id": 1,
-        "name": "Phones",
-        "description": "description of the category",
-        "avatar": "avatar.png",
-        "userId": 1,
-      },
-      {
-        "id": 1,
-        "name": "Fridges",
-        "description": "description of the category",
-        "avatar": "avatar.png",
-        "userId": 1,
-      }
-    ]
+    "user_id": 1,
   },
   "status": 201
 }
@@ -1016,7 +1110,7 @@ Status: 200
     "name": "Huawei Industries",
     "description": "description of the brand: Updated",
     "logo": "logo.png"
-    "userId": 1,
+    "user_id": 1,
   },
   "status": 200
 }
@@ -1053,7 +1147,7 @@ Status: 200
     "name": "Huawei Industries",
     "description": "description of the brand",
     "logo": "logo.png"
-    "userId": 1,
+    "user_id": 1,
   },
   "owner": {
     "id": 1,
@@ -1076,6 +1170,19 @@ Status: 200
 ## :dart: Tags
 > Tags will be used as a way of extending product categories
 
+#### Interface
+```
+export interface tags {
+  id?: string
+  name: string
+  description: string
+  avatar?: string
+  user_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
+
 ### :heavy_plus_sign: Create a tag
 
 Description: This endpoint allows a user to create a tag 
@@ -1089,7 +1196,7 @@ Status: 201
   "name": "Woman",
   "description": "description of the tag",
   "avatar": "avatar",
-  "userId": 1,
+  "user_id": 1,
 }
 ```
 
@@ -1102,7 +1209,7 @@ Status: 201
     "name": "Woman",
     "description": "description of the tag",
     "avatar": "avatar.png",
-    "userId": 1,
+    "user_id": 1,
   },
   "status": 201
 }
@@ -1133,7 +1240,7 @@ Status: 200
     "name": "Women",
     "description": "description of the tag: Updated",
     "avatar": "avatar.png"
-    "userId": 1,
+    "user_id": 1,
   },
   "status": 200
 }
@@ -1170,7 +1277,7 @@ Status: 200
     "name": "Women",
     "description": "description of the tag",
     "avatar": "avatar.png"
-    "userId": 1,
+    "user_id": 1,
   },
   "owner": {
     "id": 1,
@@ -1193,7 +1300,7 @@ Status: 200
 ### Assign a tag to a product
 
 Description: This endpoint allows a user to create a tag 
-Path: `/tags/assign/:productId/:tagId`  
+Path: `/tags/assign/:product_id/:tagId`  
 Method: POST  
 Status: 201
 
@@ -1211,7 +1318,7 @@ Status: 201
 ### Remove a tag from a product
 
 Description: This endpoint allows a user to create a tag 
-Path: `/tags/remove/:productId/:tagId`  
+Path: `/tags/remove/:product_id/:tagId`  
 Method: POST  
 Status: 200
 
@@ -1227,11 +1334,26 @@ Status: 200
 ```
 
 ## :necktie: Category specifications and  manage specifications of a given product
-> As admin, manage possible specifications to a given sub category. This will help sellers to set values of those specs
+
+> As admin, manage possible specifications to a given scategory. This will help sellers to set values of those specs
+
+
+#### Interface
+```
+export interface specifications {
+  id?: string
+  name: string
+  description: string
+  category_id: string
+  user_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
 
 ### :heavy_plus_sign: Create a spec
 
-Description: This endpoint allows a user to create a spec of sub category  
+Description: This endpoint allows a user to create a spec of category  
 Path: `/specs`  
 Method: POST  
 Status: 201
@@ -1241,8 +1363,8 @@ Status: 201
 {
   "name": "CPU",
   "description": "Description of the spec",
-  "categoryId": 1,
-  "userId": 1,
+  "category_id": 1,
+  "user_id": 1,
 }
 ```
 
@@ -1254,8 +1376,8 @@ Status: 201
     "id": 1,
     "name": "CPU",
     "description": "Description of the spec",
-    "categoryId": 1,
-    "userId": 1,
+    "category_id": 1,
+    "user_id": 1,
   },
   "status": 201
 }
@@ -1264,7 +1386,7 @@ Status: 201
 ### :pencil: Edit a spec
 
 Description: This endpoint allows a user to create a spec of sub category  
-Path: `/specs/:specId`  
+Path: `/specs/:specification_id`  
 Method: PATCH  
 Status: 200
 
@@ -1286,8 +1408,8 @@ Status: 200
     "name": "CPU: Updated",
     "description": "Description of the spec: Updated",
     "avatar": "avatar.png"
-    "categoryId": 1,
-    "userId": 1,
+    "category_id": 1,
+    "user_id": 1,
   },
   "status": 200
 }
@@ -1296,7 +1418,7 @@ Status: 200
 ### :x: Delete a spec
 
 Description: This endpoint allows a user to create a spec of sub category  
-Path: `/specs/:specId`  
+Path: `/specs/:specification_id`  
 Method: DELETE  
 Status: 200
 
@@ -1308,10 +1430,10 @@ Status: 200
 }
 ```
 
-### Get all specifications of a given sub category
+### Get all specifications of a given category
 
 Description: This endpoint allows a user to fetch all possible specifications of a give sub category
-Path: `/specs/:categoryId`  
+Path: `/specs/:category_id`  
 Method: GET  
 Status: 200
 
@@ -1325,16 +1447,16 @@ Status: 200
       "name": "CPU",
       "description": "Description of the spec",
       "avatar": "avatar.png"
-      "categoryId": 1,
-      "userId": 1,
+      "category_id": 1,
+      "user_id": 1,
     },
     {
       "id": 1,
       "name": "Rear Camera",
       "description": "Description of the spec",
       "avatar": "avatar.png"
-      "categoryId": 1,
-      "userId": 1,
+      "category_id": 1,
+      "user_id": 1,
     },
   ],
   "status": 200
@@ -1343,9 +1465,19 @@ Status: 200
 
 ### Assign a specification to a given product  
 
+#### Interface
+```
+export interface productSpecifications {
+  id?: string
+  specification_id: string
+  product_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
 
 Description: This endpoint allows a user to assign a specification to a given product
-Path: `/specs/assign/:productId/:specId`  
+Path: `/specs/assign/:product_id/:specification_id`  
 Method: POST  
 Status: 200
 
@@ -1364,7 +1496,7 @@ Status: 200
 
 
 Description: This endpoint allows a user to assign a specification to a given product
-Path: `/specs/unassign/:productId/:specId`  
+Path: `/specs/unassign/:product_id/:specification_id`  
 Method: POST  
 Status: 200
 
@@ -1379,14 +1511,26 @@ Status: 200
 }
 ```
 
-## :necktie: Product additional specs
+## :necktie: Additional specifications of the product
 > All products in a given sub category will not have the same default set of specifications. Additional specs will allow sellers to more details on the product
 
+#### Interface
+```
+export interface additionalSpecifications {
+  id?: string
+  name: string
+  value: string
+  product_id: string
+  user_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
 
-### :heavy_plus_sign: Create additional spec
+### :heavy_plus_sign: Create additional specifications
 
 Description: This endpoint allows a user to create additional specs on a specific product
-Path: `/additionalspecs/:productId`  
+Path: `/additionalspecs/:product_id`  
 Method: POST  
 Status: 201
 
@@ -1394,9 +1538,9 @@ Status: 201
 ```
 {
   "name": "Weight",
-  "description": "1.4Kg",
-  "productId": 1,
-  "userId": 1,
+  "value": "1.4Kg",
+  "product_id": 1,
+  "user_id": 1,
 }
 ```
 
@@ -1408,8 +1552,8 @@ Status: 201
     "id": 1,
     "name": "Weight",
     "value": "1.4Kg",
-    "productId": 1,
-    "userId": 1,
+    "product_id": 1,
+    "user_id": 1,
   },
   "status": 201
 }
@@ -1418,7 +1562,7 @@ Status: 201
 ### :x: Remove an additional specification from a product
 
 Description: This endpoint allows a user to remove an additional specs on a specific product
-Path: `/additionalspecs/:productId/:id`  
+Path: `/additionalspecs/:product_id/:id`  
 Method: DELETE  
 Status: 200
 
@@ -1431,15 +1575,15 @@ Status: 200
       "id": 1,
       "name": "Weight",
       "value": "1.4Kg",
-      "productId": 1,
-      "userId": 1,
+      "product_id": 1,
+      "user_id": 1,
     },
     {
       "id": 1,
       "name": "Something",
       "value": "Value of something",
-      "productId": 1,
-      "userId": 1,
+      "product_id": 1,
+      "user_id": 1,
     }
   ],
   "status": 200
@@ -1448,6 +1592,19 @@ Status: 200
 
 ## :necktie: Product Reviews
 > Customer reviews on products
+
+#### Interface
+```
+export interface reviews {
+  id?: string
+  rating?: 1 | 2 | 3 | 4 | 5,
+  review: string
+  user_id: string
+  product_id: string
+  createdAt?: Date,
+  updatedAt?: Date,
+}
+```
 
 ### :heavy_plus_sign: Create a review
 
@@ -1459,10 +1616,10 @@ Status: 201
 > Request body
 ```
 {
-  "star": 4, // Position star option: 1, 2, 3, 4, 5
+  "rating": 4, // Position star option: 1, 2, 3, 4, 5
   "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
-  "productId": 1,
-  "userId": 1,
+  "product_id": 1,
+  "user_id": 1,
 }
 ```
 
@@ -1474,8 +1631,8 @@ Status: 201
     "id": 1,
     "star": 4, // Position star option: 1, 2, 3, 4, 5
     "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
-    "productId": 1,
-    "userId": 1,
+    "product_id": 1,
+    "user_id": 1,
   },
   "status": 201
 }
@@ -1501,8 +1658,8 @@ Status: 200
 {
   "star": 4, // Position star option: 1, 2, 3, 4, 5
   "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
-  "productId": 1,
-  "userId": 1,
+  "product_id": 1,
+  "user_id": 1,
 }
 ```
 
@@ -1514,8 +1671,8 @@ Status: 200
     "id": 1,
     "star": 3, // Position star option: 1, 2, 3, 4, 5
     "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
-    "productId": 1,
-    "userId": 1,
+    "product_id": 1,
+    "user_id": 1,
   },
   "status": 200
 }
@@ -1537,15 +1694,15 @@ Status: 200
       "id": 1,
       "star": 3,
       "review": "Best value for money phone I have seen. I am an iPhone user and bought these as throw away phones but they are that good I am now going to give them away as Christmas Gifts. Highly recommended",
-      "productId": 1,
-      "userId": 1,
+      "product_id": 1,
+      "user_id": 1,
     },
     {
       "id": 2,
       "star": 5,
       "review": "The headset, extra ear bud cushions, a cheezy manual, and the AC charging cable",
-      "productId": 1,
-      "userId": 1,
+      "product_id": 1,
+      "user_id": 1,
     },
   ],
   "status": 200
