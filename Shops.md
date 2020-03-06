@@ -228,6 +228,7 @@ export interface categories {
   slug: string
   avatar?: string
   user_id: string
+  type_id: string
   createdAt?: Date,
   updatedAt?: Date,
 }
@@ -245,7 +246,6 @@ Status: 201
 {
   "name": "Electronics",
   "description": "description of the category",
-  "slug": "electronics", // Human-friendly unique identifier, it must be in lowercase, and separated by hyphen(-) sign if it composed by more than one words
   "avatar": "avatar",
   "user_id": 1,
 }
