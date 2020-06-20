@@ -1470,6 +1470,7 @@ Status: 200
 export interface productSpecifications {
   id?: string
   specification_id: string
+  value: string,
   product_id: string
   createdAt?: Date,
   updatedAt?: Date,
@@ -1512,7 +1513,7 @@ Status: 200
 ```
 
 ## :necktie: Additional specifications of the product
-> All products in a given sub category will not have the same default set of specifications. Additional specs will allow sellers to more details on the product
+> All products in a given subcategory will not have the same default set of specifications. Additional specs will allow sellers to more details on the product
 
 #### Interface
 ```
